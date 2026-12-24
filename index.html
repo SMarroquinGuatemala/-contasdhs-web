@@ -1,0 +1,407 @@
+<!doctype html>
+<!--
+  Página de presentación de ContaSDHS para GitHub Pages. Archivo único, sin librerías ni dependencias externas.
+  Antes de publicar, reemplace los datos de contacto marcados con  CONTACTO  (correo, WhatsApp y nombre comercial).
+  Las capturas de img/ usan datos ficticios ("Distribuidora Demo, S.A.", NIT 123456789).
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContaSDHS · Contabilidad en línea para empresas de Guatemala</title>
+  <meta name="description" content="Contabilidad para Guatemala que importa las facturas FEL de la SAT, arma sola las partidas, calcula IVA e ISR, avisa los vencimientos y liquida los impuestos con la aprobación del contador.">
+  <meta name="theme-color" content="#0a0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ContaSDHS · Deje de digitar lo que la SAT ya tiene">
+  <meta property="og:description" content="Importación FEL, partidas automáticas, IVA e ISR, vencimientos y liquidación de impuestos con aprobación del contador. Multiempresa y en la nube.">
+  <meta property="og:image" content="img/inicio.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232dd4bf'/%3E%3Cpath d='M8 22l5-6 4 3 7-9' fill='none' stroke='%230a0b0c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0a0b0c; --card: #121415; --card2: #16191b; --line: #26292b; --fg: #f4f5f5; --muted: #a3a9b1;
+      --accent: #2dd4bf; --accent-oscuro: #0f766e; --ambar: #f59e0b; --rosa: #fb7185;
+      --radio: 18px; --ancho: 1160px;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); }
+    img { max-width: 100%; display: block; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .contenedor { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
+    .saltar { position: absolute; left: 1rem; top: -4rem; background: var(--accent); color: #0a0b0c; padding: .6rem 1rem; border-radius: 10px; font-weight: 600; z-index: 100; }
+    .saltar:focus { top: 1rem; }
+
+    /* Encabezado */
+    header.barra { position: sticky; top: 0; z-index: 50; background: rgb(10 11 12 / .85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .barra .contenedor { display: flex; align-items: center; gap: 1.5rem; height: 68px; }
+    .marca { display: flex; align-items: center; gap: .6rem; color: var(--fg); text-decoration: none; font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; }
+    .marca .logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #0a0b0c; font-weight: 800; }
+    .marca b { color: var(--accent); }
+    nav.principal { margin-left: auto; display: flex; gap: 1.4rem; }
+    nav.principal a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+    nav.principal a:hover { color: var(--fg); }
+    @media (max-width: 860px) { nav.principal { display: none; } }
+
+    .boton { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.25rem; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: transform .15s ease, opacity .15s ease, background .15s ease; }
+    .boton:hover { transform: translateY(-1px); }
+    .boton.primario { background: var(--accent); color: #0a0b0c; }
+    .boton.secundario { border-color: var(--line); color: var(--fg); background: var(--card); }
+    .boton.secundario:hover { border-color: var(--accent); }
+    .boton.chico { padding: .55rem 1rem; font-size: .9rem; }
+
+    /* Portada */
+    .portada { padding: 4.5rem 0 3rem; position: relative; overflow: hidden; }
+    .portada::before { content: ""; position: absolute; inset: -30% -10% auto; height: 520px; background: radial-gradient(closest-side, rgb(45 212 191 / .16), transparent); pointer-events: none; }
+    .etiqueta-superior { display: inline-flex; gap: .5rem; align-items: center; border: 1px solid var(--line); background: var(--card); color: var(--muted); padding: .35rem .8rem; border-radius: 999px; font-size: .82rem; }
+    .etiqueta-superior span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; margin: 1.2rem 0 1rem; max-width: 18ch; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .portada p.bajada { color: var(--muted); font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 62ch; margin: 0 0 1.8rem; }
+    .acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .ventana { margin-top: 3rem; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); box-shadow: 0 30px 80px rgb(0 0 0 / .55), 0 0 0 1px rgb(45 212 191 / .06); }
+    .ventana .puntos { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--card2); }
+    .ventana .puntos i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f43; }
+    .ventana.recortada img { max-height: 640px; object-fit: cover; object-position: top left; width: 100%; }
+
+    .sellos { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+    .sello { border: 1px solid var(--line); border-radius: 999px; padding: .4rem .85rem; font-size: .85rem; color: var(--muted); background: var(--card); }
+    .sello b { color: var(--fg); font-weight: 600; }
+
+    /* Secciones */
+    section.bloque { padding: 5rem 0; border-top: 1px solid var(--line); }
+    .encabezado-bloque { max-width: 70ch; margin-bottom: 2.5rem; }
+    .encabezado-bloque .seccion { color: var(--accent); font-weight: 600; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; margin: .5rem 0 .8rem; }
+    .encabezado-bloque p { color: var(--muted); margin: 0; font-size: 1.05rem; }
+    h3 { margin: 0 0 .4rem; font-size: 1.08rem; }
+
+    .rejilla { display: grid; gap: 1rem; }
+    .rejilla.tres { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .rejilla.dos { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: center; }
+    .tarjeta { background: var(--card); border: 1px solid var(--line); border-radius: var(--radio); padding: 1.5rem; }
+    .tarjeta p { color: var(--muted); margin: 0; font-size: .95rem; }
+    .icono { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgb(45 212 191 / .12); color: var(--accent); margin-bottom: 1rem; }
+    .icono svg { width: 22px; height: 22px; }
+
+    /* Pasos */
+    .pasos { counter-reset: paso; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .paso { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radio); padding: 1.5rem 1.5rem 1.5rem 1.5rem; }
+    .paso::before { counter-increment: paso; content: counter(paso); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--accent); color: #0a0b0c; font-weight: 800; margin-bottom: .9rem; }
+    .paso p { color: var(--muted); margin: 0; font-size: .95rem; }
+
+    /* Tabla comparativa */
+    .tabla-envoltura { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radio); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 640px; }
+    th, td { text-align: left; padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead th { color: var(--muted); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; background: var(--card2); }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.tarea { font-weight: 600; width: 22%; }
+    td.antes { color: var(--muted); width: 32%; }
+    td.ahora { width: 46%; }
+    td.ahora::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: .5rem; }
+
+    /* Flujo de liquidación */
+    .flujo { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0; }
+    .estado { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .4rem .9rem; font-size: .85rem; }
+    .estado.clave { border-color: rgb(45 212 191 / .5); background: rgb(45 212 191 / .1); color: var(--accent); font-weight: 600; }
+    .flecha { color: var(--muted); }
+    .lista-check { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+    .lista-check li { display: flex; gap: .7rem; color: var(--muted); }
+    .lista-check li::before { content: ""; flex: 0 0 20px; height: 20px; margin-top: 3px; border-radius: 6px; background: rgb(45 212 191 / .15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+    .lista-check li strong { color: var(--fg); }
+
+    .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+    .cifra { background: var(--card); border: 1px solid var(--line); border-radius: var(--radio); padding: 1.3rem; }
+    .cifra b { display: block; font-size: 1.9rem; color: var(--accent); letter-spacing: -.02em; }
+    .cifra span { color: var(--muted); font-size: .9rem; }
+
+    .galeria { display: grid; gap: 1rem; grid-template-columns: 2fr 1fr; align-items: start; }
+    @media (max-width: 760px) { .galeria { grid-template-columns: 1fr; } }
+    figure { margin: 0; }
+    figcaption { color: var(--muted); font-size: .85rem; margin-top: .6rem; }
+    .marco-movil { max-width: 300px; margin-inline: auto; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgb(0 0 0 / .5); }
+
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; }
+    details + details { margin-top: .7rem; }
+    summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin: .7rem 0 0; }
+
+    .cierre { text-align: center; background: radial-gradient(closest-side, rgb(45 212 191 / .12), transparent) center / 100% 100% no-repeat; }
+    .cierre h2 { max-width: 24ch; margin-inline: auto; }
+    .cierre p { color: var(--muted); max-width: 60ch; margin: 0 auto 1.8rem; }
+    .cierre .acciones { justify-content: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .85rem; }
+    footer .contenedor { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+    .nota { color: var(--muted); font-size: .85rem; margin-top: 1rem; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .boton { transition: none; } .boton:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="#" aria-label="ContaSDHS, inicio"><span class="logo" aria-hidden="true">c</span>Conta<b>SDHS</b></a>
+      <nav class="principal" aria-label="Secciones">
+        <a href="#automatizacion">Automatización</a>
+        <a href="#impuestos">Impuestos</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#despachos">Despachos</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <!-- CONTACTO: correo de ventas -->
+      <a class="boton primario chico" href="mailto:ventas@su-dominio.com?subject=Demostraci%C3%B3n%20de%20ContaSDHS">Solicitar demostración</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ======================== Portada ======================== -->
+    <section class="portada">
+      <div class="contenedor">
+        <span class="etiqueta-superior"><span aria-hidden="true"></span>Contabilidad en línea hecha para Guatemala</span>
+        <h1>Deje de digitar lo que <em>la SAT ya tiene</em>.</h1>
+        <p class="bajada">ContaSDHS importa sus facturas electrónicas (FEL), arma sola las partidas, calcula el IVA y el ISR, le avisa qué vence
+          y liquida los impuestos hasta la partida de pago, siempre con la revisión y la aprobación del contador.</p>
+        <div class="acciones">
+          <!-- CONTACTO -->
+          <a class="boton primario" href="mailto:ventas@su-dominio.com?subject=Demostraci%C3%B3n%20de%20ContaSDHS">Solicitar una demostración</a>
+          <a class="boton secundario" href="#automatizacion">Ver qué automatiza</a>
+        </div>
+        <div class="sellos" aria-label="Lo que cubre">
+          <span class="sello"><b>FEL</b> compras y ventas</span>
+          <span class="sello"><b>IVA</b> general y pequeño contribuyente</span>
+          <span class="sello"><b>ISR</b> utilidades y opcional simplificado</span>
+          <span class="sello"><b>Multiempresa</b></span>
+          <span class="sello"><b>En la nube</b>, sin instalar</span>
+        </div>
+        <figure class="ventana" style="margin-top:3rem">
+          <div class="puntos" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="img/inicio.png" width="1440" height="900" alt="Pantalla de inicio de ContaSDHS: indicadores de ingresos, gastos, utilidad, IVA por pagar y caja y bancos, gráfica mensual del año y próximas declaraciones." loading="eager">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================== Cómo funciona ======================== -->
+    <section class="bloque" aria-labelledby="t-como">
+      <div class="contenedor">
+        <div class="encabezado-bloque">
+          <span class="seccion">Cómo funciona</span>
+          <h2 id="t-como">Del XML de la SAT a los estados financieros</h2>
+          <p>El contador deja de transcribir y pasa a revisar.</p>
+        </div>
+        <div class="pasos">
+          <div class="paso"><h3>Importe los XML</h3><p>Suba los XML o el ZIP que descarga de la Agencia Virtual, en compras y en ventas. El sistema valida que sean de la empresa y descarta duplicados.</p></div>
+          <div class="paso"><h3>Las partidas se arman solas</h3><p>Cada factura genera su partida con las cuentas de la empresa y la cuenta habitual de cada proveedor.</p></div>
+          <div class="paso"><h3>Revise y confirme los impuestos</h3><p>El sistema calcula el IVA y el ISR; el contador revisa, ajusta con justificación y confirma con su clave.</p></div>
+          <div class="paso"><h3>Pague y vea resultados</h3><p>Registre el pago, total o parcial, y consulte balance, estado de resultados e indicadores al día.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Antes y ahora ======================== -->
+    <section class="bloque" id="automatizacion" aria-labelledby="t-auto">
+      <div class="contenedor">
+        <div class="encabezado-bloque">
+          <span class="seccion">Automatización</span>
+          <h2 id="t-auto">Lo que hoy se hace a mano, y lo que hace ContaSDHS</h2>
+          <p>Las tareas de cada mes que más tiempo consumen y más errores generan.</p>
+        </div>
+        <div class="tabla-envoltura">
+          <table>
+            <thead><tr><th scope="col">Tarea</th><th scope="col">Hoy, a mano</th><th scope="col">Con ContaSDHS</th></tr></thead>
+            <tbody>
+              <tr><td class="tarea">Registrar facturas</td><td class="antes">Descargar de la SAT y digitar cada una</td><td class="ahora">Importa XML o ZIP con fecha, serie, número, autorización, base, IVA y exento certificados</td></tr>
+              <tr><td class="tarea">Proveedores y clientes</td><td class="antes">Crear cada NIT con su nombre</td><td class="ahora">Se crean solos al importar; el consumidor final queda como CF</td></tr>
+              <tr><td class="tarea">Validar la factura</td><td class="antes">Revisar NIT receptor o emisor y buscar repetidas</td><td class="ahora">Valida el NIT de la empresa y detecta duplicados automáticamente</td></tr>
+              <tr><td class="tarea">Partida de cada factura</td><td class="antes">Registrar otra vez la factura como asiento</td><td class="ahora">Se genera sola y recuerda la cuenta de cada proveedor</td></tr>
+              <tr><td class="tarea">Partidas que se repiten</td><td class="antes">Escribir la planilla o el alquiler cada mes</td><td class="ahora">Plantillas con un clic, copiar partidas y completar la diferencia</td></tr>
+              <tr><td class="tarea">IVA del mes</td><td class="antes">Hoja de cálculo con débito, crédito y remanente</td><td class="ahora">Resumen con débito, crédito, remanente e IVA por pagar</td></tr>
+              <tr><td class="tarea">ISR</td><td class="antes">Hoja de cálculo según el régimen</td><td class="ahora">Simplificado 5 % / 7 % o trimestral comparando ingresos y utilidad</td></tr>
+              <tr><td class="tarea">Vencimientos</td><td class="antes">Calendario aparte para cada cliente</td><td class="ahora">Avisos con formulario, fecha límite, días restantes y monto estimado</td></tr>
+              <tr><td class="tarea">Contabilizar y pagar impuestos</td><td class="antes">Armar la partida de liquidación y la de pago</td><td class="ahora">Liquidación asistida con aprobación del contador y pagos parciales</td></tr>
+              <tr><td class="tarea">Corregir después de declarar</td><td class="antes">Reversar a mano y perder el rastro</td><td class="ahora">Rectificación con versiones; los pagos hechos se descuentan</td></tr>
+              <tr><td class="tarea">Explicar un saldo</td><td class="antes">Buscar en varios archivos</td><td class="ahora">Del balance al mayor y del mayor a la partida, con dos clics</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Liquidación de impuestos ======================== -->
+    <section class="bloque" id="impuestos" aria-labelledby="t-imp">
+      <div class="contenedor">
+        <div class="encabezado-bloque">
+          <span class="seccion">Impuestos con control</span>
+          <h2 id="t-imp">El sistema calcula. El contador decide.</h2>
+          <p>Ninguna partida de impuestos se genera sin la confirmación expresa de un contador autorizado.</p>
+        </div>
+        <div class="flujo" aria-label="Estados de una liquidación">
+          <span class="estado">Calculado</span><span class="flecha" aria-hidden="true">→</span>
+          <span class="estado">En revisión</span><span class="flecha" aria-hidden="true">⇄</span>
+          <span class="estado">Observado</span><span class="flecha" aria-hidden="true">→</span>
+          <span class="estado clave">Confirmado</span><span class="flecha" aria-hidden="true">→</span>
+          <span class="estado">Contabilizado</span><span class="flecha" aria-hidden="true">→</span>
+          <span class="estado">Pagado</span>
+        </div>
+        <div class="rejilla dos">
+          <ul class="lista-check">
+            <li><span><strong>Cálculo desde los libros</strong> de IVA general, IVA de pequeño contribuyente, ISR simplificado e ISR trimestral, con sus documentos de origen.</span></li>
+            <li><span><strong>Ajustes justificados</strong> con su cuenta, que se conservan aunque se anulen. El cálculo original nunca se pierde.</span></li>
+            <li><span><strong>Confirmación con clave</strong>: queda registrado quién calculó, revisó, confirmó y contabilizó, con fecha y hora.</span></li>
+            <li><span><strong>Libros bloqueados</strong> al confirmar: nadie modifica el período sin una rectificación registrada.</span></li>
+            <li><span><strong>Partidas automáticas y cuadradas</strong> con las cuentas de cada empresa, y <strong>pagos parciales</strong> contra bancos o caja.</span></li>
+            <li><span><strong>Rectificación controlada</strong> con versiones e historial completo.</span></li>
+          </ul>
+          <figure class="ventana recortada">
+            <div class="puntos" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="img/liquidacion.png" width="1440" height="2200" alt="Detalle de una liquidación de IVA: cálculo, responsables, acciones, pagos, documentos de origen e historial." loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Funciones ======================== -->
+    <section class="bloque" id="funciones" aria-labelledby="t-fun">
+      <div class="contenedor">
+        <div class="encabezado-bloque">
+          <span class="seccion">Funciones</span>
+          <h2 id="t-fun">Todo lo que el contador usa cada mes, en un solo lugar</h2>
+        </div>
+        <div class="rejilla tres">
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM12 7v7M9 11l3 3 3-3"/></svg></div>
+            <h3>Libros de compras y ventas</h3><p>Registro manual o importación FEL, IVA verificado, notas de crédito, pequeño contribuyente, exportación a Excel.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div>
+            <h3>Partidas</h3><p>Partida doble obligatoria, buscador de cuentas al escribir, plantillas, copiar, completar diferencia y anulación con motivo.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 17V9M13 17V5M18 17v-6"/></svg></div>
+            <h3>Estados financieros</h3><p>Libro diario, mayor, balance de saldos, balance general y estado de resultados, con navegación hasta la partida.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></div>
+            <h3>Indicadores al instante</h3><p>Ingresos, gastos, utilidad del mes y del año, IVA por pagar, caja y bancos, y una gráfica de los 12 meses.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <h3>Vencimientos</h3><p>Próximas declaraciones con formulario SAT y fecha límite según el régimen, considerando fines de semana y asuetos.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M8.5 13.5l2.5 2.5 4.5-4.5"/></svg></div>
+            <h3>Liquidación de impuestos</h3><p>Cálculo, revisión, confirmación, partida, pago, declaración y rectificación, con historial auditable.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div>
+            <h3>Configuración por empresa</h3><p>Catálogo de cuentas guatemalteco, cuentas para partidas automáticas e impuestos, ejercicios y períodos.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg></div>
+            <h3>Tarifas actualizables</h3><p>IVA e ISR configurables sin programar, para adaptarse cuando cambie la ley.</p></article>
+          <article class="tarjeta"><div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
+            <h3>En la nube</h3><p>Desde el navegador, en computadora, tableta o celular. Sin instalaciones ni servidores propios.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Diseño ======================== -->
+    <section class="bloque" aria-labelledby="t-dis">
+      <div class="contenedor">
+        <div class="encabezado-bloque">
+          <span class="seccion">Diseño</span>
+          <h2 id="t-dis">Claro, moderno y cómodo en cualquier pantalla</h2>
+          <p>Tema oscuro o claro, menú contraíble, selector de empresa con buscador y versión adaptada al celular.</p>
+        </div>
+        <div class="galeria">
+          <figure class="ventana">
+            <div class="puntos" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="img/menu-contraido.png" width="1440" height="900" alt="ContaSDHS con el menú lateral contraído mostrando solo iconos y un aviso con el nombre de la opción." loading="lazy">
+          </figure>
+          <figure>
+            <div class="marco-movil"><img src="img/movil.png" width="390" height="844" alt="ContaSDHS en un celular con el menú lateral abierto." loading="lazy"></div>
+            <figcaption style="text-align:center">También en el celular.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Despachos ======================== -->
+    <section class="bloque" id="despachos" aria-labelledby="t-des">
+      <div class="contenedor rejilla dos">
+        <div>
+          <div class="encabezado-bloque" style="margin-bottom:1.5rem">
+            <span class="seccion">Para contadores y despachos</span>
+            <h2 id="t-des">Todos sus clientes en una sola cuenta</h2>
+            <p>Cada empresa con su régimen, sus libros, sus usuarios y sus datos aislados de las demás.</p>
+          </div>
+          <ul class="lista-check">
+            <li><span><strong>Cambio de empresa en un clic</strong>, con buscador por nombre o NIT.</span></li>
+            <li><span><strong>Permisos por persona</strong>: quién revisa, quién confirma impuestos, quién contabiliza y quién registra pagos.</span></li>
+            <li><span><strong>Acceso de consulta</strong> para el dueño de la empresa, sin riesgo de cambios.</span></li>
+            <li><span><strong>Arranque inmediato</strong>: cada empresa nueva trae catálogo de cuentas, ejercicio abierto y configuración propuesta.</span></li>
+          </ul>
+        </div>
+        <div class="cifras">
+          <div class="cifra"><b>2</b><span>regímenes de ISR: sobre utilidades y opcional simplificado</span></div>
+          <div class="cifra"><b>2</b><span>regímenes de IVA: general y pequeño contribuyente</span></div>
+          <div class="cifra"><b>4</b><span>roles de usuario y 5 permisos fiscales</span></div>
+          <div class="cifra"><b>0</b><span>instalaciones: todo desde el navegador</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Seguridad ======================== -->
+    <section class="bloque" id="seguridad" aria-labelledby="t-seg">
+      <div class="contenedor">
+        <div class="encabezado-bloque">
+          <span class="seccion">Seguridad y respaldo</span>
+          <h2 id="t-seg">Cada cifra tiene responsable y rastro</h2>
+        </div>
+        <div class="rejilla tres">
+          <article class="tarjeta"><h3>Nada se borra</h3><p>Partidas, facturas, ajustes y pagos se anulan con motivo. El historial se conserva siempre.</p></article>
+          <article class="tarjeta"><h3>Partida doble garantizada</h3><p>No se guarda una partida descuadrada ni un movimiento en una cuenta agrupadora o en un período cerrado.</p></article>
+          <article class="tarjeta"><h3>Acceso protegido</h3><p>Contraseñas cifradas, bloqueo tras intentos fallidos y cierre de sesiones al cambiar la clave.</p></article>
+          <article class="tarjeta"><h3>Confirmación con clave</h3><p>Los impuestos se confirman con la clave del contador y quedan identificados con su nombre, fecha y hora.</p></article>
+          <article class="tarjeta"><h3>Datos aislados</h3><p>Cada empresa solo ve su información. Los datos son propiedad del cliente.</p></article>
+          <article class="tarjeta"><h3>Períodos bajo control</h3><p>Cierre de períodos y bloqueo de libros después de confirmar un impuesto.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Preguntas ======================== -->
+    <section class="bloque" id="preguntas" aria-labelledby="t-faq">
+      <div class="contenedor" style="max-width:860px">
+        <div class="encabezado-bloque">
+          <span class="seccion">Preguntas frecuentes</span>
+          <h2 id="t-faq">Lo que suelen preguntar</h2>
+        </div>
+        <details><summary>¿Necesito instalar algo?</summary><p>No. ContaSDHS funciona en el navegador, desde computadora, tableta o celular, con conexión a internet.</p></details>
+        <details><summary>¿Presenta las declaraciones en la SAT?</summary><p>No. Calcula, contabiliza y prepara la información; la declaración se sigue presentando en Declaraguate y el sistema registra el número y la fecha de presentación.</p></details>
+        <details><summary>¿Qué regímenes cubre?</summary><p>ISR sobre utilidades (pagos trimestrales) y opcional simplificado (mensual); IVA general y de pequeño contribuyente. Cada empresa tiene el suyo.</p></details>
+        <details><summary>¿Puedo llevar varias empresas?</summary><p>Sí. Una cuenta puede tener varias empresas, cada una con sus datos, libros y usuarios aislados.</p></details>
+        <details><summary>¿Qué pasa si las tarifas cambian?</summary><p>Se actualizan en la pantalla de parámetros fiscales, sin programar. Los importes que calcula el sistema son de referencia y el contador los revisa antes de confirmar.</p></details>
+        <details><summary>¿Qué pasa si me equivoco después de contabilizar un impuesto?</summary><p>Se rectifica: la versión anterior se conserva, se calcula una nueva y los pagos ya hechos se descuentan del saldo.</p></details>
+        <details><summary>¿Mis datos son míos?</summary><p>Sí. Si el servicio termina, se le entrega una copia de su información.</p></details>
+        <details><summary>¿Qué no incluye todavía?</summary><p>ISR anual y cierre del ejercicio, retenciones, planilla, conciliación bancaria, activos fijos y reportes en PDF. Se pueden cotizar por separado.</p></details>
+      </div>
+    </section>
+
+    <!-- ======================== Cierre ======================== -->
+    <section class="bloque cierre" id="contacto" aria-labelledby="t-cie">
+      <div class="contenedor">
+        <h2 id="t-cie">Vea ContaSDHS funcionando con sus propias facturas</h2>
+        <p>Le mostramos cómo importa sus XML de la SAT, arma las partidas y prepara la liquidación del mes.</p>
+        <div class="acciones">
+          <!-- CONTACTO: correo y WhatsApp (número con código de país, sin espacios ni signos) -->
+          <a class="boton primario" href="mailto:ventas@su-dominio.com?subject=Demostraci%C3%B3n%20de%20ContaSDHS">Escribir por correo</a>
+          <a class="boton secundario" href="https://wa.me/50200000000?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20ContaSDHS" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+        <p class="nota">Las capturas usan datos ficticios. Tarifas, estimaciones y fechas de vencimiento son de referencia; confírmelas con el calendario de la SAT.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <span>© <span id="anio">2026</span> ContaSDHS · Contabilidad en línea para Guatemala</span>
+      <!-- CONTACTO: nombre comercial del proveedor -->
+      <span>Desarrollado por [Su empresa]</span>
+    </div>
+  </footer>
+  <script>document.getElementById('anio').textContent = new Date().getFullYear();</script>
+</body>
+</html>
